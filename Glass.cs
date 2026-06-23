@@ -61,27 +61,19 @@ namespace Transparency
             DeleteDC(hdcMem);
         }
 
-        public static unsafe void AlphaBlendBitmap(Graphics g, Bitmap bmp, int width, int height)
+        public static void AlphaBlendBitmap(Graphics g, Bitmap bmp, int x, int y)
         {
             nint hdc = g.GetHdc();
-            nint hdcSrc = CreateCompatibleDC(hdc);
-
+            nint mem = CreateCompatibleDC(hdc);
             nint hbmp = bmp.GetHbitmap(Color.FromArgb(0));
-            nint old = SelectObject(hdcSrc, hbmp);
+            nint old = SelectObject(mem, hbmp);
 
-            BLENDFUNCTION bf = new BLENDFUNCTION
-            {
-                BlendOp = 0,
-                BlendFlags = 0,
-                SourceConstantAlpha = 255,
-                AlphaFormat = 1
-            };
+            BLENDFUNCTION bf = new() { BlendOp = 0, BlendFlags = 0, SourceConstantAlpha = 255, AlphaFormat = 1 };
+            AlphaBlend(hdc, x, y, bmp.Width, bmp.Height, mem, 0, 0, bmp.Width, bmp.Height, bf);
 
-            AlphaBlend(hdc, 0, 0, width, height, hdcSrc, 0, 0, width, height, bf);
-
-            SelectObject(hdcSrc, old);
+            SelectObject(mem, old);
             DeleteObject(hbmp);
-            DeleteDC(hdcSrc);
+            DeleteDC(mem);
             g.ReleaseHdc(hdc);
         }
 
@@ -117,6 +109,49 @@ namespace Transparency
 
             return bmp;
         }
+
+        private static unsafe void PrivateDrawRectangle(Graphics g, Rectangle r, Color c, byte a)
+        {
+            if (r.Width <= 0 || r.Height <= 0 || a == 0) return;
+
+            nint hdc = g.GetHdc();
+
+            BITMAPINFO bmi = new BITMAPINFO();
+            bmi.bmiHeader.biSize = Marshal.SizeOf<BITMAPINFOHEADER>();
+            bmi.bmiHeader.biWidth = r.Width;
+            bmi.bmiHeader.biHeight = -r.Height;
+            bmi.bmiHeader.biPlanes = 1;
+            bmi.bmiHeader.biBitCount = 32;
+            bmi.bmiHeader.biCompression = 0;
+
+            nint hbmp = CreateDIBSection(hdc, ref bmi, 0, out nint bits, IntPtr.Zero, 0);
+            nint mem = CreateCompatibleDC(hdc);
+            nint old = SelectObject(mem, hbmp);
+
+            byte r8 = (byte)(c.R * a / 255);
+            byte g8 = (byte)(c.G * a / 255);
+            byte b8 = (byte)(c.B * a / 255);
+
+            uint pixel = (uint)((a << 24) | (r8 << 16) | (g8 << 8) | b8);
+
+            uint* p = (uint*)bits;
+            int count = r.Width * r.Height;
+
+            for (int i = 0; i < count; i++)
+                p[i] = pixel;
+
+            BLENDFUNCTION bf = new() { BlendOp = 0, BlendFlags = 0, SourceConstantAlpha = 255, AlphaFormat = 1 };
+
+            AlphaBlend(hdc, r.X, r.Y, r.Width, r.Height, mem, 0, 0, r.Width, r.Height, bf);
+
+            SelectObject(mem, old);
+            DeleteObject(hbmp);
+            DeleteDC(mem);
+            g.ReleaseHdc(hdc);
+        }
+
+        public static void DrawRectangle(Graphics g, Rectangle r, Color c) => PrivateDrawRectangle(g, r, c, c.A);
+        public static void DrawRectangle(Graphics g, Rectangle r, Color c, byte opacity) => PrivateDrawRectangle(g, r, c, (byte)(c.A * opacity / 255));
 
         public static uint AlignmentToFlags(ContentAlignment align)
         {
