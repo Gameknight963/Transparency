@@ -1,4 +1,5 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Drawing.Printing;
+using System.Runtime.InteropServices;
 
 namespace Transparency
 {
@@ -53,6 +54,9 @@ namespace Transparency
             public IntPtr pfnDrawTextCallback, lParam;
         }
 
+        [StructLayout(LayoutKind.Sequential)]
+        internal struct MARGINS { public int Left, Right, Top, Bottom; }
+
         [DllImport("gdi32.dll")] internal static extern IntPtr CreateCompatibleDC(IntPtr hdc);
         [DllImport("gdi32.dll")] internal static extern IntPtr CreateDIBSection(IntPtr hdc, ref BITMAPINFO bmi, uint usage, out IntPtr bits, IntPtr section, uint offset);
         [DllImport("gdi32.dll")] internal static extern IntPtr SelectObject(IntPtr hdc, IntPtr obj);
@@ -62,5 +66,6 @@ namespace Transparency
         [DllImport("uxtheme.dll")] internal static extern IntPtr OpenThemeData(IntPtr hwnd, [MarshalAs(UnmanagedType.LPWStr)] string classList);
         [DllImport("uxtheme.dll")] internal static extern int CloseThemeData(IntPtr hTheme);
         [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)] internal static extern int DrawThemeTextEx(IntPtr hTheme, IntPtr hdc, int iPartId, int iStateId, string text, int cchText, uint dwTextFlags, ref RECT rect, ref DTTOPTS opts);
+        [DllImport("dwmapi.dll")] internal static extern int DwmExtendFrameIntoClientArea(IntPtr hwnd, ref MARGINS margins);
     }
 }

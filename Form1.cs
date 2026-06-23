@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using static Transparency.Win32;
 
 namespace Transparency
 {
@@ -8,11 +9,6 @@ namespace Transparency
         {
             InitializeComponent();
         }
-        [DllImport("dwmapi.dll")]
-        static extern int DwmExtendFrameIntoClientArea(IntPtr hwnd, ref MARGINS margins);
-
-        [StructLayout(LayoutKind.Sequential)]
-        struct MARGINS { public int Left, Right, Top, Bottom; }
 
         protected override void OnLoad(EventArgs e)
         {
