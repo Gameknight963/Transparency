@@ -12,7 +12,7 @@ namespace Transparency
         protected override void OnPaint(PaintEventArgs e)
         {
             using Bitmap bmp = Glass.BuildSolidBitmap(Width, Height, Opacity, BackColor);
-            Glass.AlphaBlendBitmap(e, bmp, Width, Height);
+            Glass.AlphaBlendBitmap(e.Graphics, bmp, Width, Height);
         }
 
         protected override CreateParams CreateParams
