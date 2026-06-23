@@ -8,6 +8,10 @@ namespace Transparency
         [Browsable(true)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public byte Opacity { get; set; } = 128;
+        [Category("Appearance")]
+        [Browsable(true)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        public bool OwnerDrawColumnHeaders = true;
 
         public GlassListView()
         {
@@ -34,6 +38,11 @@ namespace Transparency
 
         protected override void OnDrawColumnHeader(DrawListViewColumnHeaderEventArgs e)
         {
+            if (!OwnerDrawColumnHeaders)
+            {
+                e.DrawDefault = true;
+                return;
+            }
             float dpiScale = e.Graphics.DpiX / 96f;
             int offset = (int)(4 / dpiScale);
             Rectangle bounds = new(e.Bounds.X + offset, e.Bounds.Y, e.Bounds.Width - offset, e.Bounds.Height);
