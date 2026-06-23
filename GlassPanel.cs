@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
-using System.Text;
+﻿using System.Drawing.Imaging;
 using System.ComponentModel;
+using static Transparency.Win32;
 
 namespace Transparency
 {
@@ -67,21 +64,6 @@ namespace Transparency
                 cp.ExStyle |= 0x00000020; // WS_EX_TRANSPARENT
                 return cp;
             }
-        }
-
-        [DllImport("gdi32.dll")] static extern IntPtr CreateCompatibleDC(IntPtr hdc);
-        [DllImport("gdi32.dll")] static extern IntPtr SelectObject(IntPtr hdc, IntPtr obj);
-        [DllImport("gdi32.dll")] static extern bool DeleteObject(IntPtr obj);
-        [DllImport("gdi32.dll")] static extern bool DeleteDC(IntPtr hdc);
-        [DllImport("msimg32.dll")]
-        static extern bool AlphaBlend(IntPtr hdcDest,
-            int x, int y, int w, int h, IntPtr hdcSrc, int sx, int sy, int sw, int sh,
-            BLENDFUNCTION bf);
-
-        [StructLayout(LayoutKind.Sequential)]
-        struct BLENDFUNCTION
-        {
-            public byte BlendOp, BlendFlags, SourceConstantAlpha, AlphaFormat;
         }
     }
 }
