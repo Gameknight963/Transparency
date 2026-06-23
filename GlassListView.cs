@@ -11,11 +11,16 @@ namespace Transparency
 
         public GlassListView()
         {
-            OwnerDraw = true;
+            OwnerDraw = !DesignTimeHelper.IsDesignTime;
         }
 
         protected override void WndProc(ref Message m)
         {
+            if (DesignTimeHelper.IsDesignTime)
+            {
+                base.WndProc(ref m);
+                return;
+            }
             if (m.Msg == 0x0014) // WM_ERASEBKGND
             {
                 using Graphics g = Graphics.FromHdc(m.WParam);
