@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Runtime.InteropServices;
+using static Transparency.Win32;
 
 namespace Transparency
 {
@@ -151,66 +152,5 @@ namespace Transparency
         }
 
         private static uint ColorToRGB(Color c) => (uint)(c.R | (c.G << 8) | (c.B << 16));
-
-        // c++ macros that c# doesnt have
-
-        private const uint DT_LEFT = 0x0;
-        private const uint DT_CENTER = 0x1;
-        private const uint DT_RIGHT = 0x2;
-        private const uint DT_TOP = 0x0;
-        private const uint DT_VCENTER = 0x4;
-        private const uint DT_BOTTOM = 0x8;
-        private const uint DT_SINGLELINE = 0x20;
-        private const int DTT_TEXTCOLOR = 0x0001;
-        private const int DTT_COMPOSITED = 0x2000;
-        private const int DTT_GLOWSIZE = 0x0800;
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct BITMAPINFOHEADER
-        {
-            public int biSize, biWidth, biHeight;
-            public short biPlanes, biBitCount;
-            public int biCompression, biSizeImage, biXPelsPerMeter, biYPelsPerMeter, biClrUsed, biClrImportant;
-        }
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct BITMAPINFO
-        {
-            public BITMAPINFOHEADER bmiHeader;
-            public int bmiColors;
-        }
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct RECT
-        {
-            public int Left, Top, Right, Bottom;
-            public RECT(int l, int t, int r, int b) { Left = l; Top = t; Right = r; Bottom = b; }
-        }
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct DTTOPTS
-        {
-            public int dwSize, dwFlags;
-            public uint crText, crBorder, crShadow;
-            public int iTextShadowType, ptShadowOffsetX, ptShadowOffsetY;
-            public int iBorderSize, iFontPropId, iColorPropId, iStateId;
-            public bool fApplyOverlay;
-            public int iGlowSize;
-            public IntPtr pfnDrawTextCallback, lParam;
-        }
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct BLENDFUNCTION
-        { public byte BlendOp, BlendFlags, SourceConstantAlpha, AlphaFormat; }
-
-        [DllImport("gdi32.dll")] static extern IntPtr CreateCompatibleDC(IntPtr hdc);
-        [DllImport("gdi32.dll")] static extern IntPtr CreateDIBSection(IntPtr hdc, ref BITMAPINFO bmi, uint usage, out IntPtr bits, IntPtr section, uint offset);
-        [DllImport("gdi32.dll")] static extern IntPtr SelectObject(IntPtr hdc, IntPtr obj);
-        [DllImport("gdi32.dll")] static extern bool DeleteObject(IntPtr obj);
-        [DllImport("gdi32.dll")] static extern bool DeleteDC(IntPtr hdc);
-        [DllImport("msimg32.dll")] static extern bool AlphaBlend(IntPtr hdcDest, int xDest, int yDest, int wDest, int hDest, IntPtr hdcSrc, int xSrc, int ySrc, int wSrc, int hSrc, BLENDFUNCTION bf);
-        [DllImport("uxtheme.dll")] static extern IntPtr OpenThemeData(IntPtr hwnd, [MarshalAs(UnmanagedType.LPWStr)] string classList);
-        [DllImport("uxtheme.dll")] static extern int CloseThemeData(IntPtr hTheme);
-        [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)] static extern int DrawThemeTextEx(IntPtr hTheme, IntPtr hdc, int iPartId, int iStateId, string text, int cchText, uint dwTextFlags, ref RECT rect, ref DTTOPTS opts);
     }
 }
