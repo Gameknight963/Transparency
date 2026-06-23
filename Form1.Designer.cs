@@ -34,6 +34,9 @@
             ListViewItem listViewItem4 = new ListViewItem("Wow!");
             ListViewItem listViewItem5 = new ListViewItem("Foo");
             ListViewItem listViewItem6 = new ListViewItem("Bar");
+            ListViewItem listViewItem7 = new ListViewItem("Wow!");
+            ListViewItem listViewItem8 = new ListViewItem("Foo");
+            ListViewItem listViewItem9 = new ListViewItem("Bar");
             glassPanel1 = new GlassPanel();
             glassPanel2 = new GlassPanel();
             glassPanel3 = new GlassPanel();
@@ -47,6 +50,8 @@
             glassLabel3 = new GlassLabel();
             glassListView1 = new GlassListView();
             glassListView2 = new GlassListView();
+            glassListView3 = new GlassListView();
+            columnHeader1 = new ColumnHeader();
             SuspendLayout();
             // 
             // glassPanel1
@@ -190,6 +195,20 @@
             glassListView2.UseCompatibleStateImageBehavior = false;
             glassListView2.View = View.List;
             // 
+            // glassListView3
+            // 
+            glassListView3.BackColor = Color.White;
+            glassListView3.Columns.AddRange(new ColumnHeader[] { columnHeader1 });
+            glassListView3.Items.AddRange(new ListViewItem[] { listViewItem7, listViewItem8, listViewItem9 });
+            glassListView3.Location = new Point(500, 240);
+            glassListView3.Name = "glassListView3";
+            glassListView3.Opacity = 100;
+            glassListView3.OwnerDraw = true;
+            glassListView3.Size = new Size(121, 108);
+            glassListView3.TabIndex = 6;
+            glassListView3.UseCompatibleStateImageBehavior = false;
+            glassListView3.View = View.Details;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -197,6 +216,7 @@
             BackColor = SystemColors.Window;
             ClientSize = new Size(800, 476);
             Controls.Add(glassListView2);
+            Controls.Add(glassListView3);
             Controls.Add(glassListView1);
             Controls.Add(glassPanel8);
             Controls.Add(glassPanel4);
@@ -228,5 +248,7 @@
         private GlassLabel glassLabel3;
         private GlassListView glassListView1;
         private GlassListView glassListView2;
+        private GlassListView glassListView3;
+        private ColumnHeader columnHeader1;
     }
 }
