@@ -61,9 +61,9 @@ namespace Transparency
             DeleteDC(hdcMem);
         }
 
-        public static unsafe void AlphaBlendBitmap(PaintEventArgs e, Bitmap bmp, int width, int height)
+        public static unsafe void AlphaBlendBitmap(Graphics g, Bitmap bmp, int width, int height)
         {
-            nint hdc = e.Graphics.GetHdc();
+            nint hdc = g.GetHdc();
             nint hdcSrc = CreateCompatibleDC(hdc);
 
             nint hbmp = bmp.GetHbitmap(Color.FromArgb(0));
@@ -82,7 +82,7 @@ namespace Transparency
             SelectObject(hdcSrc, old);
             DeleteObject(hbmp);
             DeleteDC(hdcSrc);
-            e.Graphics.ReleaseHdc(hdc);
+            g.ReleaseHdc(hdc);
         }
 
         public static unsafe Bitmap BuildSolidBitmap(int width, int height, byte opacity, Color backColor)
