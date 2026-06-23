@@ -37,7 +37,8 @@ namespace Transparency
         protected override void OnPaint(PaintEventArgs e)
         {
             if (Width <= 0 || Height <= 0) return;
-            Glass.DrawRectangle(e.Graphics, new Rectangle(0, 0, Width, Height), BackColor);
+            if (BackColor.A > 0 && Opacity > 0)
+                Glass.DrawRectangle(e.Graphics, new Rectangle(0, 0, Width, Height), BackColor, Opacity);
             IntPtr hdcDest = e.Graphics.GetHdc();
             Glass.DrawText(hdcDest, Text, Font, ClientRectangle, ForeColor, TextAlign, GlowSize);
             e.Graphics.ReleaseHdc(hdcDest);

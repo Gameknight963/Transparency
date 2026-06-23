@@ -54,6 +54,9 @@
             columnHeader1 = new ColumnHeader();
             glassPanel9 = new GlassPanel();
             glassPanel10 = new GlassPanel();
+            glassLayeredPanel3 = new GlassLayeredPanel();
+            glassLayeredPanel4 = new GlassLayeredPanel();
+            glassLabel4 = new GlassLabel();
             SuspendLayout();
             // 
             // glassPanel1
@@ -90,12 +93,12 @@
             // 
             glassLabel1.BackColor = Color.Transparent;
             glassLabel1.GlowSize = 0;
-            glassLabel1.Location = new Point(12, 269);
+            glassLabel1.Location = new Point(12, 240);
             glassLabel1.Name = "glassLabel1";
             glassLabel1.Opacity = 255;
             glassLabel1.Size = new Size(75, 23);
             glassLabel1.TabIndex = 4;
-            glassLabel1.Text = "glassLabel1";
+            glassLabel1.Text = "Black text";
             glassLabel1.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // glassPanel4
@@ -152,24 +155,24 @@
             // 
             glassLabel2.BackColor = Color.IndianRed;
             glassLabel2.GlowSize = 0;
-            glassLabel2.Location = new Point(93, 269);
+            glassLabel2.Location = new Point(93, 240);
             glassLabel2.Name = "glassLabel2";
             glassLabel2.Opacity = 255;
-            glassLabel2.Size = new Size(75, 23);
+            glassLabel2.Size = new Size(130, 23);
             glassLabel2.TabIndex = 4;
-            glassLabel2.Text = "glassLabel1";
+            glassLabel2.Text = "Text with background";
             glassLabel2.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // glassLabel3
             // 
             glassLabel3.BackColor = Color.Transparent;
             glassLabel3.GlowSize = 10;
-            glassLabel3.Location = new Point(174, 269);
+            glassLabel3.Location = new Point(229, 240);
             glassLabel3.Name = "glassLabel3";
             glassLabel3.Opacity = 255;
-            glassLabel3.Size = new Size(75, 23);
+            glassLabel3.Size = new Size(80, 23);
             glassLabel3.TabIndex = 4;
-            glassLabel3.Text = "glassLabel1";
+            glassLabel3.Text = "Glowing text";
             glassLabel3.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // glassListView1
@@ -231,12 +234,47 @@
             glassPanel10.TabIndex = 3;
             glassPanel10.Text = "glassPanel3";
             // 
+            // glassLayeredPanel3
+            // 
+            glassLayeredPanel3.BackColor = Color.Red;
+            glassLayeredPanel3.Location = new Point(281, 299);
+            glassLayeredPanel3.Name = "glassLayeredPanel3";
+            glassLayeredPanel3.Opacity = 128;
+            glassLayeredPanel3.Size = new Size(124, 118);
+            glassLayeredPanel3.TabIndex = 7;
+            glassLayeredPanel3.Text = "glassLayeredPanel1";
+            // 
+            // glassLayeredPanel4
+            // 
+            glassLayeredPanel4.BackColor = Color.IndianRed;
+            glassLayeredPanel4.Location = new Point(326, 269);
+            glassLayeredPanel4.Name = "glassLayeredPanel4";
+            glassLayeredPanel4.Opacity = 128;
+            glassLayeredPanel4.Size = new Size(124, 118);
+            glassLayeredPanel4.TabIndex = 8;
+            glassLayeredPanel4.Text = "glassLayeredPanel1";
+            // 
+            // glassLabel4
+            // 
+            glassLabel4.BackColor = Color.Transparent;
+            glassLabel4.ForeColor = Color.White;
+            glassLabel4.GlowSize = 0;
+            glassLabel4.Location = new Point(12, 259);
+            glassLabel4.Name = "glassLabel4";
+            glassLabel4.Opacity = 255;
+            glassLabel4.Size = new Size(75, 23);
+            glassLabel4.TabIndex = 4;
+            glassLabel4.Text = "White text";
+            glassLabel4.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Window;
             ClientSize = new Size(800, 476);
+            Controls.Add(glassLayeredPanel4);
+            Controls.Add(glassLayeredPanel3);
             Controls.Add(glassListView2);
             Controls.Add(glassListView3);
             Controls.Add(glassListView1);
@@ -245,6 +283,7 @@
             Controls.Add(glassPanel7);
             Controls.Add(glassLabel2);
             Controls.Add(glassLabel3);
+            Controls.Add(glassLabel4);
             Controls.Add(glassLabel1);
             Controls.Add(glassPanel6);
             Controls.Add(glassPanel10);
@@ -276,5 +315,8 @@
         private ColumnHeader columnHeader1;
         private GlassPanel glassPanel9;
         private GlassPanel glassPanel10;
+        private GlassLayeredPanel glassLayeredPanel3;
+        private GlassLayeredPanel glassLayeredPanel4;
+        private GlassLabel glassLabel4;
     }
 }
