@@ -74,9 +74,20 @@ namespace Transparency
                 }
             }
 
-            IntPtr hdc = e.Graphics.GetHdc();
-            Glass.DrawText(hdc, e.Item.Text, Font, labelBounds, textColor, ContentAlignment.TopCenter, 0);
-            e.Graphics.ReleaseHdc(hdc);
+            if (View != View.Details)
+            {
+                float dpiScale = e.Graphics.DpiX / 96f;
+                int offset = (int)(4 / dpiScale);
+                Rectangle textBounds = View == View.LargeIcon
+                    ? labelBounds
+                    : new Rectangle(labelBounds.X + offset, labelBounds.Y, labelBounds.Width - offset, labelBounds.Height);
+                ContentAlignment textAlign = View == View.LargeIcon
+                    ? ContentAlignment.TopCenter
+                    : ContentAlignment.MiddleLeft;
+                IntPtr hdc = e.Graphics.GetHdc();
+                Glass.DrawText(hdc, e.Item.Text, Font, textBounds, textColor, textAlign, 0);
+                e.Graphics.ReleaseHdc(hdc);
+            }
 
             if (Focused && e.Item.Focused)
             {
