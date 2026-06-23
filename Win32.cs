@@ -1,4 +1,5 @@
 ﻿using System.Runtime.InteropServices;
+using System;
 
 namespace Transparency
 {
@@ -56,15 +57,15 @@ namespace Transparency
         [StructLayout(LayoutKind.Sequential)]
         internal struct MARGINS { public int Left, Right, Top, Bottom; }
 
-        [LibraryImport("gdi32.dll")] internal static partial IntPtr CreateCompatibleDC(IntPtr hdc);
-        [LibraryImport("gdi32.dll")] internal static partial IntPtr CreateDIBSection(IntPtr hdc, ref BITMAPINFO bmi, uint usage, out IntPtr bits, IntPtr section, uint offset);
-        [LibraryImport("gdi32.dll")] internal static partial IntPtr SelectObject(IntPtr hdc, IntPtr obj);
-        [LibraryImport("gdi32.dll")] [return: MarshalAs(UnmanagedType.Bool)] internal static partial bool DeleteObject(IntPtr obj);
-        [LibraryImport("gdi32.dll")] [return: MarshalAs(UnmanagedType.Bool)] internal static partial bool DeleteDC(IntPtr hdc);
-        [LibraryImport("msimg32.dll")] [return: MarshalAs(UnmanagedType.Bool)] internal static partial bool AlphaBlend(IntPtr hdcDest, int xDest, int yDest, int wDest, int hDest, IntPtr hdcSrc, int xSrc, int ySrc, int wSrc, int hSrc, BLENDFUNCTION bf);
-        [LibraryImport("uxtheme.dll")] internal static partial IntPtr OpenThemeData(IntPtr hwnd, [MarshalAs(UnmanagedType.LPWStr)] string classList);
-        [LibraryImport("uxtheme.dll")] internal static partial int CloseThemeData(IntPtr hTheme);
+        [DllImport("gdi32.dll")] internal static extern IntPtr CreateCompatibleDC(IntPtr hdc);
+        [DllImport("gdi32.dll")] internal static extern IntPtr CreateDIBSection(IntPtr hdc, ref BITMAPINFO bmi, uint usage, out IntPtr bits, IntPtr section, uint offset);
+        [DllImport("gdi32.dll")] internal static extern IntPtr SelectObject(IntPtr hdc, IntPtr obj);
+        [DllImport("gdi32.dll")] internal static extern bool DeleteObject(IntPtr obj);
+        [DllImport("gdi32.dll")] internal static extern bool DeleteDC(IntPtr hdc);
+        [DllImport("msimg32.dll")] internal static extern bool AlphaBlend(IntPtr hdcDest, int xDest, int yDest, int wDest, int hDest, IntPtr hdcSrc, int xSrc, int ySrc, int wSrc, int hSrc, BLENDFUNCTION bf);
+        [DllImport("uxtheme.dll")] internal static extern IntPtr OpenThemeData(IntPtr hwnd, [MarshalAs(UnmanagedType.LPWStr)] string classList);
+        [DllImport("uxtheme.dll")] internal static extern int CloseThemeData(IntPtr hTheme);
         [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)] internal static extern int DrawThemeTextEx(IntPtr hTheme, IntPtr hdc, int iPartId, int iStateId, string text, int cchText, uint dwTextFlags, ref RECT rect, ref DTTOPTS opts);
-        [LibraryImport("dwmapi.dll")] internal static partial int DwmExtendFrameIntoClientArea(IntPtr hwnd, ref MARGINS margins);
+        [DllImport("dwmapi.dll")] internal static extern int DwmExtendFrameIntoClientArea(IntPtr hwnd, ref MARGINS margins);
     }
 }

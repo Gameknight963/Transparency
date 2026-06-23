@@ -1,5 +1,9 @@
-﻿using System.ComponentModel;
+﻿using System.Collections.Generic;
+using System.ComponentModel;
 using System.Runtime.InteropServices;
+using System.Windows.Forms;
+using System;
+using System.Linq;
 using static Transparency.Win32;
 
 namespace Transparency
@@ -11,17 +15,17 @@ namespace Transparency
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public byte Opacity { get; set; } = 128;
 
-        private static readonly Dictionary<Form, List<GlassLayeredPanel>> _panels = new();
+        private static readonly Dictionary<Form, List<GlassLayeredPanel>> _panels = new Dictionary<Form, List<GlassLayeredPanel>>();
 
         protected override void OnParentChanged(EventArgs e)
         {
             base.OnParentChanged(e);
-            Form? form = FindForm();
+            Form form = FindForm();
             if (form == null) return;
 
-            if (!_panels.TryGetValue(form, out List<GlassLayeredPanel>? value))
+            if (!_panels.TryGetValue(form, out List<GlassLayeredPanel> value))
             {
-                value = new();
+                value = new List<GlassLayeredPanel>();
                 _panels[form] = value;
                 form.Paint += OnFormPaint;
                 form.FormClosed += OnFormClosed;
@@ -45,16 +49,16 @@ namespace Transparency
 
         protected override void Dispose(bool disposing)
         {
-            Form? form = FindForm();
-            if (form != null && _panels.TryGetValue(form, out List<GlassLayeredPanel>? panels))
+            Form form = FindForm();
+            if (form != null && _panels.TryGetValue(form, out List<GlassLayeredPanel> panels))
                 panels.Remove(this);
             base.Dispose(disposing);
         }
 
-        private static void OnFormPaint(object? sender, PaintEventArgs e)
+        private static void OnFormPaint(object sender, PaintEventArgs e)
         {
-            Form form = (Form)sender!;
-            if (!_panels.TryGetValue(form, out List<GlassLayeredPanel>? panels)) return;
+            Form form = (Form)sender;
+            if (!_panels.TryGetValue(form, out List<GlassLayeredPanel> panels)) return;
             if (panels.Count == 0) return;
 
             int w = form.ClientSize.Width;
@@ -71,9 +75,10 @@ namespace Transparency
             bmi.bmiHeader.biBitCount = 32;
             bmi.bmiHeader.biCompression = 0;
 
-            IntPtr hBitmap = Win32.CreateDIBSection(hdcDest, ref bmi, 0, out IntPtr bits, IntPtr.Zero, 0);
-            IntPtr hdcMem = Win32.CreateCompatibleDC(hdcDest);
-            IntPtr oldBitmap = Win32.SelectObject(hdcMem, hBitmap);
+            IntPtr bits = IntPtr.Zero;
+            IntPtr hBitmap = CreateDIBSection(hdcDest, ref bmi, 0, out bits, IntPtr.Zero, 0);
+            IntPtr hdcMem = CreateCompatibleDC(hdcDest);
+            IntPtr oldBitmap = SelectObject(hdcMem, hBitmap);
 
             // paint each panel in Z-order (back to front) into the bitmap
             // Z-order is reverse of Controls index — higher index = further back
@@ -139,9 +144,9 @@ namespace Transparency
             e.Graphics.ReleaseHdc(hdcDest);
         }
 
-        private static void OnFormClosed(object? sender, FormClosedEventArgs e)
+        private static void OnFormClosed(object sender, FormClosedEventArgs e)
         {
-            Form form = (Form)sender!;
+            Form form = (Form)sender;
             form.Paint -= OnFormPaint;
             form.FormClosed -= OnFormClosed;
             _panels.Remove(form);

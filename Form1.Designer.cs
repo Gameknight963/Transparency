@@ -1,4 +1,7 @@
-﻿namespace Transparency
+﻿using System.Windows.Forms;
+using System.Drawing;
+
+namespace Transparency
 {
     partial class Form1
     {

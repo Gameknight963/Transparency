@@ -1,4 +1,7 @@
 using System.Runtime.InteropServices;
+using System.Windows.Forms;
+using System.Drawing;
+using System;
 using static Transparency.Win32;
 
 namespace Transparency

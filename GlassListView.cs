@@ -1,4 +1,7 @@
 ﻿using System.ComponentModel;
+using System.Windows.Forms;
+using System.Drawing;
+using System;
 
 namespace Transparency
 {
@@ -27,10 +30,11 @@ namespace Transparency
             }
             if (m.Msg == 0x0014) // WM_ERASEBKGND
             {
-                using Graphics g = Graphics.FromHdc(m.WParam);
+                Graphics g = Graphics.FromHdc(m.WParam);
                 g.Clear(Color.Black);
                 Glass.DrawRectangle(g, ClientRectangle, BackColor, Opacity);
-                m.Result = 1;
+                m.Result = (IntPtr)1;
+                g.Dispose();
                 return;
             }
             base.WndProc(ref m);
@@ -45,10 +49,10 @@ namespace Transparency
             }
             float dpiScale = e.Graphics.DpiX / 96f;
             int offset = (int)(4 / dpiScale);
-            Rectangle bounds = new(e.Bounds.X + offset, e.Bounds.Y, e.Bounds.Width - offset, e.Bounds.Height);
+            Rectangle bounds = new Rectangle(e.Bounds.X + offset, e.Bounds.Y, e.Bounds.Width - offset, e.Bounds.Height);
             Glass.DrawRectangle(e.Graphics, e.Bounds, BackColor, Opacity);
             IntPtr hdc = e.Graphics.GetHdc();
-            Glass.DrawText(hdc, e.Header!.Text, e.Font!, bounds, e.ForeColor, ContentAlignment.MiddleLeft, 0);
+            Glass.DrawText(hdc, e.Header.Text, e.Font, bounds, e.ForeColor, ContentAlignment.MiddleLeft, 0);
             e.Graphics.ReleaseHdc(hdc);
             base.OnDrawColumnHeader(e);
         }
@@ -67,7 +71,7 @@ namespace Transparency
             }
             if (LargeImageList != null)
             {
-                Image? image = null;
+                Image image = null;
 
                 if (e.Item.ImageIndex >= 0 && e.Item.ImageIndex < LargeImageList.Images.Count)
                     image = LargeImageList.Images[e.Item.ImageIndex];
@@ -109,11 +113,11 @@ namespace Transparency
         {
             float dpiScale = e.Graphics.DpiX / 96f;
             int offset = (int)(4 / dpiScale);
-            Rectangle bounds = new(e.Bounds.X + offset, e.Bounds.Y, e.Bounds.Width - offset, e.Bounds.Height);
-            Color textColor = e.Item!.Selected && Focused ? SystemColors.HighlightText : ForeColor;
+            Rectangle bounds = new Rectangle(e.Bounds.X + offset, e.Bounds.Y, e.Bounds.Width - offset, e.Bounds.Height);
+            Color textColor = e.Item.Selected && Focused ? SystemColors.HighlightText : ForeColor;
             Glass.DrawRectangle(e.Graphics, e.Bounds, e.Item.Selected && Focused ? SystemColors.Highlight : BackColor, Opacity);
             IntPtr hdc = e.Graphics.GetHdc();
-            Glass.DrawText(hdc, e.SubItem!.Text, Font, bounds, textColor, ContentAlignment.MiddleLeft, 0);
+            Glass.DrawText(hdc, e.SubItem.Text, Font, bounds, textColor, ContentAlignment.MiddleLeft, 0);
             e.Graphics.ReleaseHdc(hdc);
             base.OnDrawSubItem(e);
         }

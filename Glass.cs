@@ -1,5 +1,7 @@
 ﻿using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
+using System.Drawing;
+using System;
 using static Transparency.Win32;
 
 namespace Transparency
@@ -63,12 +65,12 @@ namespace Transparency
 
         public static void AlphaBlendBitmap(Graphics g, Bitmap bmp, int x, int y)
         {
-            nint hdc = g.GetHdc();
-            nint mem = CreateCompatibleDC(hdc);
-            nint hbmp = bmp.GetHbitmap(Color.FromArgb(0));
-            nint old = SelectObject(mem, hbmp);
+            IntPtr hdc = g.GetHdc();
+            IntPtr mem = CreateCompatibleDC(hdc);
+            IntPtr hbmp = bmp.GetHbitmap(Color.FromArgb(0));
+            IntPtr old = SelectObject(mem, hbmp);
 
-            BLENDFUNCTION bf = new() { BlendOp = 0, BlendFlags = 0, SourceConstantAlpha = 255, AlphaFormat = 1 };
+            BLENDFUNCTION bf = new BLENDFUNCTION() { BlendOp = 0, BlendFlags = 0, SourceConstantAlpha = 255, AlphaFormat = 1 };
             AlphaBlend(hdc, x, y, bmp.Width, bmp.Height, mem, 0, 0, bmp.Width, bmp.Height, bf);
 
             SelectObject(mem, old);
@@ -114,7 +116,7 @@ namespace Transparency
         {
             if (r.Width <= 0 || r.Height <= 0 || a == 0) return;
 
-            nint hdc = g.GetHdc();
+            IntPtr hdc = g.GetHdc();
 
             BITMAPINFO bmi = new BITMAPINFO();
             bmi.bmiHeader.biSize = Marshal.SizeOf<BITMAPINFOHEADER>();
@@ -124,9 +126,10 @@ namespace Transparency
             bmi.bmiHeader.biBitCount = 32;
             bmi.bmiHeader.biCompression = 0;
 
-            nint hbmp = CreateDIBSection(hdc, ref bmi, 0, out nint bits, IntPtr.Zero, 0);
-            nint mem = CreateCompatibleDC(hdc);
-            nint old = SelectObject(mem, hbmp);
+            IntPtr bits = IntPtr.Zero;
+            IntPtr hbmp = CreateDIBSection(hdc, ref bmi, 0, out bits, IntPtr.Zero, 0);
+            IntPtr mem = CreateCompatibleDC(hdc);
+            IntPtr old = SelectObject(mem, hbmp);
 
             byte r8 = (byte)(c.R * a / 255);
             byte g8 = (byte)(c.G * a / 255);
@@ -140,7 +143,7 @@ namespace Transparency
             for (int i = 0; i < count; i++)
                 p[i] = pixel;
 
-            BLENDFUNCTION bf = new() { BlendOp = 0, BlendFlags = 0, SourceConstantAlpha = 255, AlphaFormat = 1 };
+            BLENDFUNCTION bf = new BLENDFUNCTION() { BlendOp = 0, BlendFlags = 0, SourceConstantAlpha = 255, AlphaFormat = 1 };
 
             AlphaBlend(hdc, r.X, r.Y, r.Width, r.Height, mem, 0, 0, r.Width, r.Height, bf);
 
@@ -155,22 +158,46 @@ namespace Transparency
 
         public static uint AlignmentToFlags(ContentAlignment align)
         {
-            uint flags = align switch
+            uint flags;
+
+            switch (align)
             {
-                ContentAlignment.TopLeft or ContentAlignment.MiddleLeft or ContentAlignment.BottomLeft
-                    => DT_LEFT,
-                ContentAlignment.TopRight or ContentAlignment.MiddleRight or ContentAlignment.BottomRight
-                    => DT_RIGHT,
-                _ => DT_CENTER
-            };
-            flags |= align switch
+                case ContentAlignment.TopLeft:
+                case ContentAlignment.MiddleLeft:
+                case ContentAlignment.BottomLeft:
+                    flags = DT_LEFT;
+                    break;
+
+                case ContentAlignment.TopRight:
+                case ContentAlignment.MiddleRight:
+                case ContentAlignment.BottomRight:
+                    flags = DT_RIGHT;
+                    break;
+
+                default:
+                    flags = DT_CENTER;
+                    break;
+            }
+
+            switch (align)
             {
-                ContentAlignment.TopLeft or ContentAlignment.TopCenter or ContentAlignment.TopRight
-                    => DT_TOP,
-                ContentAlignment.BottomLeft or ContentAlignment.BottomCenter or ContentAlignment.BottomRight
-                    => DT_BOTTOM,
-                _ => DT_VCENTER | DT_SINGLELINE
-            };
+                case ContentAlignment.TopLeft:
+                case ContentAlignment.TopCenter:
+                case ContentAlignment.TopRight:
+                    flags |= DT_TOP;
+                    break;
+
+                case ContentAlignment.BottomLeft:
+                case ContentAlignment.BottomCenter:
+                case ContentAlignment.BottomRight:
+                    flags |= DT_BOTTOM;
+                    break;
+
+                default:
+                    flags |= DT_VCENTER | DT_SINGLELINE;
+                    break;
+            }
+
             return flags;
         }
 

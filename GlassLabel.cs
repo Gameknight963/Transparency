@@ -1,4 +1,7 @@
 ﻿using System.ComponentModel;
+using System.Windows.Forms;
+using System.Drawing;
+using System;
 
 namespace Transparency
 {
