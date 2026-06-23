@@ -28,6 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
+            ListViewItem listViewItem1 = new ListViewItem("cool");
+            ListViewItem listViewItem2 = new ListViewItem("cool");
             glassPanel1 = new GlassPanel();
             glassPanel2 = new GlassPanel();
             glassPanel3 = new GlassPanel();
@@ -39,6 +41,8 @@
             glassPanel8 = new GlassPanel();
             glassLabel2 = new GlassLabel();
             glassLabel3 = new GlassLabel();
+            listView1 = new ListView();
+            listView2 = new GlassListView();
             SuspendLayout();
             // 
             // glassPanel1
@@ -157,12 +161,32 @@
             glassLabel3.Text = "glassLabel1";
             glassLabel3.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // listView1
+            // 
+            listView1.Items.AddRange(new ListViewItem[] { listViewItem1 });
+            listView1.Location = new Point(500, 240);
+            listView1.Name = "listView1";
+            listView1.Size = new Size(121, 97);
+            listView1.TabIndex = 7;
+            listView1.UseCompatibleStateImageBehavior = false;
+            // 
+            // listView2
+            // 
+            listView2.Items.AddRange(new ListViewItem[] { listViewItem2 });
+            listView2.Location = new Point(500, 126);
+            listView2.Name = "listView2";
+            listView2.Size = new Size(121, 97);
+            listView2.TabIndex = 7;
+            listView2.UseCompatibleStateImageBehavior = false;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Window;
             ClientSize = new Size(800, 476);
+            Controls.Add(listView2);
+            Controls.Add(listView1);
             Controls.Add(glassPanel8);
             Controls.Add(glassPanel4);
             Controls.Add(glassPanel7);
@@ -191,5 +215,7 @@
         private GlassPanel glassPanel8;
         private GlassLabel glassLabel2;
         private GlassLabel glassLabel3;
+        private ListView listView1;
+        private GlassListView listView2;
     }
 }

@@ -1,5 +1,4 @@
-﻿using System.Drawing.Printing;
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 
 namespace Transparency
 {
