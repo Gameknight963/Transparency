@@ -1,0 +1,96 @@
+﻿using System.ComponentModel;
+
+namespace Transparency
+{
+    public class GlassListView : ListView
+    {
+        [Category("Appearance")]
+        [Browsable(true)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        public byte Opacity { get; set; } = 128;
+
+        public GlassListView()
+        {
+            OwnerDraw = true;
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == 0x0014) // WM_ERASEBKGND
+            {
+                using Graphics g = Graphics.FromHdc(m.WParam);
+                g.Clear(Color.Black);
+                Glass.DrawRectangle(g, ClientRectangle, BackColor, Opacity);
+                m.Result = 1;
+                return;
+            }
+            base.WndProc(ref m);
+        }
+
+        protected override void OnDrawColumnHeader(DrawListViewColumnHeaderEventArgs e)
+        {
+            float dpiScale = e.Graphics.DpiX / 96f;
+            int offset = (int)(4 / dpiScale);
+            Rectangle bounds = new(e.Bounds.X + offset, e.Bounds.Y, e.Bounds.Width - offset, e.Bounds.Height);
+            Glass.DrawRectangle(e.Graphics, e.Bounds, BackColor, Opacity);
+            IntPtr hdc = e.Graphics.GetHdc();
+            Glass.DrawText(hdc, e.Header!.Text, e.Font!, bounds, e.ForeColor, ContentAlignment.MiddleLeft, 0);
+            e.Graphics.ReleaseHdc(hdc);
+            base.OnDrawColumnHeader(e);
+        }
+
+        protected override void OnDrawItem(DrawListViewItemEventArgs e)
+        {
+            Rectangle iconBounds = e.Item.GetBounds(ItemBoundsPortion.Icon);
+            Rectangle labelBounds = e.Item.GetBounds(ItemBoundsPortion.Label);
+
+            Color textColor = ForeColor;
+
+            if (e.Item.Selected && Focused)
+            {
+                Glass.DrawRectangle(e.Graphics, labelBounds, SystemColors.Highlight);
+                textColor = SystemColors.HighlightText;
+            }
+            if (LargeImageList != null)
+            {
+                Image? image = null;
+
+                if (e.Item.ImageIndex >= 0 && e.Item.ImageIndex < LargeImageList.Images.Count)
+                    image = LargeImageList.Images[e.Item.ImageIndex];
+                else if (!string.IsNullOrEmpty(e.Item.ImageKey))
+                    image = LargeImageList.Images[e.Item.ImageKey];
+
+                if (image != null)
+                {
+                    int x = iconBounds.X + (iconBounds.Width - image.Width) / 2;
+                    int y = iconBounds.Y + (iconBounds.Height - image.Height) / 2;
+
+                    e.Graphics.DrawImage(image, x, y, image.Width, image.Height);
+                }
+            }
+
+            IntPtr hdc = e.Graphics.GetHdc();
+            Glass.DrawText(hdc, e.Item.Text, Font, labelBounds, textColor, ContentAlignment.TopCenter, 0);
+            e.Graphics.ReleaseHdc(hdc);
+
+            if (Focused && e.Item.Focused)
+            {
+                ControlPaint.DrawFocusRectangle(e.Graphics, labelBounds);
+            }
+            base.OnDrawItem(e);
+        }
+
+        protected override void OnDrawSubItem(DrawListViewSubItemEventArgs e)
+        {
+            float dpiScale = e.Graphics.DpiX / 96f;
+            int offset = (int)(4 / dpiScale);
+            Rectangle bounds = new(e.Bounds.X + offset, e.Bounds.Y, e.Bounds.Width - offset, e.Bounds.Height);
+            Color textColor = e.Item!.Selected && Focused ? SystemColors.HighlightText : ForeColor;
+            Glass.DrawRectangle(e.Graphics, e.Bounds, e.Item.Selected && Focused ? SystemColors.Highlight : BackColor, Opacity);
+            IntPtr hdc = e.Graphics.GetHdc();
+            Glass.DrawText(hdc, e.SubItem!.Text, Font, bounds, textColor, ContentAlignment.MiddleLeft, 0);
+            e.Graphics.ReleaseHdc(hdc);
+            base.OnDrawSubItem(e);
+        }
+    }
+}

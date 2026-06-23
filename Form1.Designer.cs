@@ -28,8 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            ListViewItem listViewItem1 = new ListViewItem("cool");
-            ListViewItem listViewItem2 = new ListViewItem("cool");
+            ListViewItem listViewItem1 = new ListViewItem("Wow!");
+            ListViewItem listViewItem2 = new ListViewItem("Foo");
+            ListViewItem listViewItem3 = new ListViewItem("Bar");
             glassPanel1 = new GlassPanel();
             glassPanel2 = new GlassPanel();
             glassPanel3 = new GlassPanel();
@@ -41,8 +42,7 @@
             glassPanel8 = new GlassPanel();
             glassLabel2 = new GlassLabel();
             glassLabel3 = new GlassLabel();
-            listView1 = new ListView();
-            listView2 = new GlassListView();
+            glassListView1 = new GlassListView();
             SuspendLayout();
             // 
             // glassPanel1
@@ -161,23 +161,17 @@
             glassLabel3.Text = "glassLabel1";
             glassLabel3.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // listView1
+            // glassListView1
             // 
-            listView1.Items.AddRange(new ListViewItem[] { listViewItem1 });
-            listView1.Location = new Point(500, 240);
-            listView1.Name = "listView1";
-            listView1.Size = new Size(121, 97);
-            listView1.TabIndex = 7;
-            listView1.UseCompatibleStateImageBehavior = false;
-            // 
-            // listView2
-            // 
-            listView2.Items.AddRange(new ListViewItem[] { listViewItem2 });
-            listView2.Location = new Point(500, 126);
-            listView2.Name = "listView2";
-            listView2.Size = new Size(121, 97);
-            listView2.TabIndex = 7;
-            listView2.UseCompatibleStateImageBehavior = false;
+            glassListView1.BackColor = Color.White;
+            glassListView1.Items.AddRange(new ListViewItem[] { listViewItem1, listViewItem2, listViewItem3 });
+            glassListView1.Location = new Point(500, 126);
+            glassListView1.Name = "glassListView1";
+            glassListView1.Opacity = 100;
+            glassListView1.OwnerDraw = true;
+            glassListView1.Size = new Size(121, 108);
+            glassListView1.TabIndex = 6;
+            glassListView1.UseCompatibleStateImageBehavior = false;
             // 
             // Form1
             // 
@@ -185,8 +179,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Window;
             ClientSize = new Size(800, 476);
-            Controls.Add(listView2);
-            Controls.Add(listView1);
+            Controls.Add(glassListView1);
             Controls.Add(glassPanel8);
             Controls.Add(glassPanel4);
             Controls.Add(glassPanel7);
@@ -215,7 +208,6 @@
         private GlassPanel glassPanel8;
         private GlassLabel glassLabel2;
         private GlassLabel glassLabel3;
-        private ListView listView1;
-        private GlassListView listView2;
+        private GlassListView glassListView1;
     }
 }
