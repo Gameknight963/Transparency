@@ -31,6 +31,9 @@
             ListViewItem listViewItem1 = new ListViewItem("Wow!");
             ListViewItem listViewItem2 = new ListViewItem("Foo");
             ListViewItem listViewItem3 = new ListViewItem("Bar");
+            ListViewItem listViewItem4 = new ListViewItem("Wow!");
+            ListViewItem listViewItem5 = new ListViewItem("Foo");
+            ListViewItem listViewItem6 = new ListViewItem("Bar");
             glassPanel1 = new GlassPanel();
             glassPanel2 = new GlassPanel();
             glassPanel3 = new GlassPanel();
@@ -43,6 +46,7 @@
             glassLabel2 = new GlassLabel();
             glassLabel3 = new GlassLabel();
             glassListView1 = new GlassListView();
+            glassListView2 = new GlassListView();
             SuspendLayout();
             // 
             // glassPanel1
@@ -173,12 +177,26 @@
             glassListView1.TabIndex = 6;
             glassListView1.UseCompatibleStateImageBehavior = false;
             // 
+            // glassListView2
+            // 
+            glassListView2.BackColor = Color.White;
+            glassListView2.Items.AddRange(new ListViewItem[] { listViewItem4, listViewItem5, listViewItem6 });
+            glassListView2.Location = new Point(500, 12);
+            glassListView2.Name = "glassListView2";
+            glassListView2.Opacity = 100;
+            glassListView2.OwnerDraw = true;
+            glassListView2.Size = new Size(121, 108);
+            glassListView2.TabIndex = 6;
+            glassListView2.UseCompatibleStateImageBehavior = false;
+            glassListView2.View = View.List;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Window;
             ClientSize = new Size(800, 476);
+            Controls.Add(glassListView2);
             Controls.Add(glassListView1);
             Controls.Add(glassPanel8);
             Controls.Add(glassPanel4);
@@ -209,5 +227,6 @@
         private GlassLabel glassLabel2;
         private GlassLabel glassLabel3;
         private GlassListView glassListView1;
+        private GlassListView glassListView2;
     }
 }
