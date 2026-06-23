@@ -1,6 +1,4 @@
 ﻿using System.ComponentModel;
-using System.Runtime.InteropServices;
-using static Transparency.Win32;
 
 namespace Transparency
 {
