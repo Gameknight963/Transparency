@@ -52,6 +52,8 @@
             glassListView2 = new GlassListView();
             glassListView3 = new GlassListView();
             columnHeader1 = new ColumnHeader();
+            glassPanel9 = new GlassPanel();
+            glassPanel10 = new GlassPanel();
             SuspendLayout();
             // 
             // glassPanel1
@@ -209,6 +211,26 @@
             glassListView3.UseCompatibleStateImageBehavior = false;
             glassListView3.View = View.Details;
             // 
+            // glassPanel9
+            // 
+            glassPanel9.BackColor = Color.Red;
+            glassPanel9.Location = new Point(12, 356);
+            glassPanel9.Name = "glassPanel9";
+            glassPanel9.Opacity = 255;
+            glassPanel9.Size = new Size(116, 108);
+            glassPanel9.TabIndex = 2;
+            glassPanel9.Text = "glassPanel1";
+            // 
+            // glassPanel10
+            // 
+            glassPanel10.BackColor = Color.Orange;
+            glassPanel10.Location = new Point(82, 309);
+            glassPanel10.Name = "glassPanel10";
+            glassPanel10.Opacity = 50;
+            glassPanel10.Size = new Size(116, 108);
+            glassPanel10.TabIndex = 3;
+            glassPanel10.Text = "glassPanel3";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -225,9 +247,11 @@
             Controls.Add(glassLabel3);
             Controls.Add(glassLabel1);
             Controls.Add(glassPanel6);
+            Controls.Add(glassPanel10);
             Controls.Add(glassPanel3);
             Controls.Add(glassPanel5);
             Controls.Add(glassPanel2);
+            Controls.Add(glassPanel9);
             Controls.Add(glassPanel1);
             Name = "Form1";
             Text = "Form1";
@@ -250,5 +274,7 @@
         private GlassListView glassListView2;
         private GlassListView glassListView3;
         private ColumnHeader columnHeader1;
+        private GlassPanel glassPanel9;
+        private GlassPanel glassPanel10;
     }
 }
