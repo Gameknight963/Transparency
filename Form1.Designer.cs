@@ -57,6 +57,8 @@
             glassLayeredPanel3 = new GlassLayeredPanel();
             glassLayeredPanel4 = new GlassLayeredPanel();
             glassLabel4 = new GlassLabel();
+            glassLabel5 = new GlassLabel();
+            glassLabel6 = new GlassLabel();
             SuspendLayout();
             // 
             // glassPanel1
@@ -259,13 +261,37 @@
             glassLabel4.BackColor = Color.Transparent;
             glassLabel4.ForeColor = Color.White;
             glassLabel4.GlowSize = 0;
-            glassLabel4.Location = new Point(12, 259);
+            glassLabel4.Location = new Point(183, 269);
             glassLabel4.Name = "glassLabel4";
             glassLabel4.Opacity = 255;
             glassLabel4.Size = new Size(75, 23);
             glassLabel4.TabIndex = 4;
             glassLabel4.Text = "White text";
             glassLabel4.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // glassLabel5
+            // 
+            glassLabel5.BackColor = Color.Transparent;
+            glassLabel5.GlowSize = 10;
+            glassLabel5.Location = new Point(21, 280);
+            glassLabel5.Name = "glassLabel5";
+            glassLabel5.Opacity = 0;
+            glassLabel5.Size = new Size(156, 23);
+            glassLabel5.TabIndex = 4;
+            glassLabel5.Text = "Overlapping GlassPanels";
+            glassLabel5.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // glassLabel6
+            // 
+            glassLabel6.BackColor = Color.Transparent;
+            glassLabel6.GlowSize = 10;
+            glassLabel6.Location = new Point(281, 423);
+            glassLabel6.Name = "glassLabel6";
+            glassLabel6.Opacity = 255;
+            glassLabel6.Size = new Size(193, 23);
+            glassLabel6.TabIndex = 4;
+            glassLabel6.Text = "Overlapping LayeredGlassPanels";
+            glassLabel6.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // Form1
             // 
@@ -282,6 +308,8 @@
             Controls.Add(glassPanel4);
             Controls.Add(glassPanel7);
             Controls.Add(glassLabel2);
+            Controls.Add(glassLabel6);
+            Controls.Add(glassLabel5);
             Controls.Add(glassLabel3);
             Controls.Add(glassLabel4);
             Controls.Add(glassLabel1);
@@ -318,5 +346,7 @@
         private GlassLayeredPanel glassLayeredPanel3;
         private GlassLayeredPanel glassLayeredPanel4;
         private GlassLabel glassLabel4;
+        private GlassLabel glassLabel5;
+        private GlassLabel glassLabel6;
     }
 }
